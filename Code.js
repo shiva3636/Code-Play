@@ -4,16 +4,17 @@
 //  "23:59" = 11:59AM
 
 const formatTime = (timeStr) => {
-  if (!timeStr) return "Bad format";
-  let [h, m] = timeStr.split(":");
-  const hh = Number(h);
+    if (!timeStr) return "Bad format";
+    let [h, m] = timeStr.split(":");
+    if (isNaN(hh) || !m) return "Bad format";
+    const hh = Number(h);
 
-  if (hh === 0) return `12:${m}AM`;
-  if (hh > 0 && hh < 12) return `${hh}:${m}AM`;
-  if (hh === 12) return `12:${m}PM`;
-  if (hh > 12 && hh <= 23) return `${hh - 12}:${m}AM`;
+    if (hh === 0) return `12:${m}AM`;
+    if (hh > 0 && hh < 12) return `${hh}:${m}AM`;
+    if (hh === 12) return `12:${m}PM`;
+    if (hh > 12 && hh <= 23) return `${hh - 12}:${m}AM`;
 
-  return "Bad format";
+    return "Bad format";
 };
 
 const result = formatTime("18:30");
